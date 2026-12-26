@@ -1,4 +1,6 @@
-package com.example.shop.integration.baf;
+package com.example.shop.integration.baf.config;
+
+import com.example.shop.integration.baf.filter.BafApiKeyFilter;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;

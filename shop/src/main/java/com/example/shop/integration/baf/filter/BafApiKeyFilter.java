@@ -1,4 +1,4 @@
-package com.example.shop.integration.baf;
+package com.example.shop.integration.baf.filter;
 
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
