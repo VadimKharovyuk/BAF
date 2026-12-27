@@ -1,5 +1,6 @@
 package com.example.shop.dto;
 
+import java.io.Serializable;
 import java.util.List;
 
 // Одна страница каталога. page считается с нуля.
@@ -9,4 +10,4 @@ public record ProductPage(
         int page,
         int totalPages,
         long totalItems
-) {}
+){}

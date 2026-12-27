@@ -6,60 +6,85 @@
     <title>Запчастини для агротехніки</title>
     <!-- Bootstrap: готовые стили, подключаются одной ссылкой -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/shop.css}" rel="stylesheet">
 </head>
 <body>
-<nav class="navbar navbar-dark bg-success">
-    <div class="container">
-        <a class="navbar-brand" th:href="@{/}">Запчастини для агротехніки</a>
+
+<!-- Шапка с поиском, остаётся на экране при прокрутке -->
+<header class="shop-header sticky-top py-3">
+    <div class="container d-flex flex-column flex-md-row align-items-md-center gap-3">
+        <a class="fs-5 fw-semibold text-nowrap" th:href="@{/}">Запчастини для агротехніки</a>
+        <!-- Обычная форма: по кнопке страница загружается заново с ?search=... -->
+        <form class="shop-search input-group flex-grow-1" method="get" th:action="@{/}">
+            <input class="form-control form-control-lg" type="search" name="search" th:value="${search}"
+                   placeholder="Пошук за назвою, артикулом або брендом..." aria-label="Пошук">
+            <button class="btn btn-warning px-4" type="submit">Знайти</button>
+        </form>
     </div>
-</nav>
+</header>
 
 <main class="container py-4">
-    <!-- Обычная форма: по кнопке страница загружается заново с ?search=... -->
-    <form class="d-flex gap-2 mb-4" method="get" th:action="@{/}">
-        <input class="form-control" type="search" name="search" th:value="${search}"
-               placeholder="Пошук за назвою або артикулом...">
-        <button class="btn btn-success" type="submit">Знайти</button>
-    </form>
-
-    <p class="text-secondary" th:if="${products.items.isEmpty()}">Нічого не знайдено.</p>
-
-    <div class="table-responsive" th:unless="${products.items.isEmpty()}">
-        <table class="table table-hover align-middle">
-            <thead>
-            <tr>
-                <th>Артикул</th>
-                <th>Назва</th>
-                <th>Бренд</th>
-                <th class="text-end">Ціна</th>
-                <th class="text-end">Залишок</th>
-            </tr>
-            </thead>
-            <tbody>
-            <tr th:each="product : ${products.items}">
-                <td th:text="${product.sku}"></td>
-                <td th:text="${product.name}"></td>
-                <td th:text="${product.brand}"></td>
-                <td class="text-end text-nowrap"
-                    th:text="|${#numbers.formatDecimal(product.price, 1, 2, 'POINT')} ${product.currency}|"></td>
-                <td class="text-end">
-                    <span th:if="${product.stock > 0}" th:text="${product.stock}"></span>
-                    <span th:unless="${product.stock > 0}" class="text-danger">немає</span>
-                </td>
-            </tr>
-            </tbody>
-        </table>
+    <div class="bg-white rounded-3 p-4 mb-3">
+        <!-- Виден только после поиска: ведёт ко всему каталогу -->
+        <a class="btn btn-outline-secondary btn-sm mb-3" th:unless="${#strings.isEmpty(search)}"
+           th:href="@{/}">← До каталогу</a>
+        <h1 class="h4 mb-1" th:if="${#strings.isEmpty(search)}">Каталог</h1>
+        <h1 class="h4 mb-1" th:unless="${#strings.isEmpty(search)}" th:text="|Результати пошуку: ${search}|"></h1>
+        <div class="text-secondary" th:text="|Товарів: ${productPage.totalItems}|"></div>
     </div>
 
-    <!-- Переход по страницам; строка поиска сохраняется -->
-    <nav class="d-flex justify-content-between align-items-center" th:if="${products.totalPages > 1}">
-        <a class="btn btn-outline-success" th:classappend="${products.page == 0} ? 'disabled'"
-           th:href="@{/(search=${search}, page=${products.page - 1})}">Назад</a>
-        <span class="text-secondary"
-              th:text="|Сторінка ${products.page + 1} з ${products.totalPages}, товарів: ${products.totalItems}|"></span>
-        <a class="btn btn-outline-success" th:classappend="${products.page + 1 >= products.totalPages} ? 'disabled'"
-           th:href="@{/(search=${search}, page=${products.page + 1})}">Вперед</a>
+    <p class="bg-white rounded-3 p-4 text-secondary" th:if="${productPage.items.isEmpty()}">Нічого не знайдено.</p>
+
+    <!-- Список товаров: одна строка на товар -->
+    <div class="list-group mb-3" th:unless="${productPage.items.isEmpty()}">
+        <div class="list-group-item p-3 d-flex flex-wrap align-items-center gap-3" th:each="product : ${productPage.items}">
+            <div class="product-photo">немає фото</div>
+            <div class="flex-grow-1">
+                <div class="text-secondary small" th:text="${product.brand}"></div>
+                <div class="fw-bold" th:text="${product.sku}"></div>
+                <div th:text="${product.name}"></div>
+            </div>
+            <div class="product-price text-md-end">
+                <div class="fs-5 fw-semibold text-nowrap"
+                     th:text="|${#numbers.formatDecimal(product.price, 1, 2, 'POINT')} ${product.currency}|"></div>
+                <div class="small text-success" th:if="${product.stock > 0}" th:text="|В наявності: ${product.stock}|"></div>
+                <div class="small text-danger" th:unless="${product.stock > 0}">Немає в наявності</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Номера страниц; строка поиска сохраняется -->
+    <nav aria-label="Сторінки" th:if="${productPage.totalPages > 1}">
+        <ul class="pagination justify-content-center flex-wrap">
+            <li class="page-item" th:classappend="${productPage.page == 0} ? 'disabled'">
+                <a class="page-link" aria-label="Попередня"
+                   th:href="@{/(search=${search}, page=${productPage.page - 1})}">‹</a>
+            </li>
+            <li class="page-item" th:each="number : ${pageNumbers}"
+                th:classappend="${number == null} ? 'disabled' : (${number == productPage.page} ? 'active')">
+                <span class="page-link" th:if="${number == null}">…</span>
+                <a class="page-link" th:if="${number != null}" th:text="${number + 1}"
+                   th:href="@{/(search=${search}, page=${number})}"></a>
+            </li>
+            <li class="page-item" th:classappend="${productPage.page + 1 >= productPage.totalPages} ? 'disabled'">
+                <a class="page-link" aria-label="Наступна"
+                   th:href="@{/(search=${search}, page=${productPage.page + 1})}">›</a>
+            </li>
+        </ul>
     </nav>
 </main>
+
+<footer class="shop-footer py-4 mt-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
+        <div>
+            <div class="fw-semibold">Запчастини для агротехніки</div>
+            <div class="small opacity-75">Фільтри, ремені, підшипники та гідравліка</div>
+        </div>
+        <div class="small">
+            <a th:href="@{/}">Каталог</a>
+            <div class="opacity-75">Навчальний проєкт: ціни та залишки вигадані</div>
+        </div>
+    </div>
+</footer>
 </body>
 </html>

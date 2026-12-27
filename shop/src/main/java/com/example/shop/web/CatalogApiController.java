@@ -2,6 +2,7 @@ package com.example.shop.web;
 
 import com.example.shop.dto.ProductPage;
 import com.example.shop.service.CatalogService;
+import com.example.shop.service.ProductSearchService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -13,11 +14,14 @@ import org.springframework.web.bind.annotation.RestController;
 public class CatalogApiController {
 
     private final CatalogService catalogService;
+    private final ProductSearchService searchService;
 
     // GET /api/products?search=&page=0
     @GetMapping("/api/products")
     public ProductPage products(@RequestParam(required = false) String search,
                                           @RequestParam(defaultValue = "0") int page) {
-        return catalogService.findProducts(search, page);
+        return search == null || search.isBlank()
+                ? catalogService.findProducts(page)
+                : searchService.search(search, page);
     }
 }

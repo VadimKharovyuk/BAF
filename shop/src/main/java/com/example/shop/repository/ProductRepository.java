@@ -17,15 +17,26 @@ public interface ProductRepository extends JpaRepository<Product, Long> {
     // Поиск товара по ID из BAF: так решаем, создавать или обновлять
     Optional<Product> findByExternalId(String externalId);
 
-    // Страница активных товаров, у которых название или артикул содержит строку поиска.
-    // Пустая строка подходит всем. Читаются только колонки для ProductView
+    // Страница всех активных товаров. Читаются только колонки для ProductView
+    @Query("""
+            select new com.example.shop.dto.ProductView(
+                p.sku, p.name, p.brand, p.price, p.currency, p.stock)
+            from Product p
+            where p.active = true
+            order by p.externalId
+            """)
+    Page<ProductView> findActive(Pageable pageable);
+
+    // То же, но только товары, где артикул, название или бренд содержит строку поиска.
+    // Под каждое из трёх условий есть триграммный индекс
     @Query("""
             select new com.example.shop.dto.ProductView(
                 p.sku, p.name, p.brand, p.price, p.currency, p.stock)
             from Product p
             where p.active = true
               and (lower(p.name) like lower(concat('%', :search, '%'))
-                   or lower(p.sku) like lower(concat('%', :search, '%')))
+                   or lower(p.sku) like lower(concat('%', :search, '%'))
+                   or lower(p.brand) like lower(concat('%', :search, '%')))
             order by p.externalId
             """)
     Page<ProductView> searchActive(@Param("search") String search, Pageable pageable);
