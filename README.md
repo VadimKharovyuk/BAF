@@ -15,7 +15,7 @@
 | Проверка ключа `X-Api-Key` на `/api/baf/*` | готово |
 | DTO и маппер товаров от BAF | готово |
 | Приём товаров `POST /api/baf/products` | готово |
-| Журнал обмена `integration_log` | запланировано |
+| Журнал обмена `integration_log` | готово |
 | Каталог и заказы, резерв остатка | запланировано |
 | Отдача заказов в BAF и подтверждение (ack) | запланировано |
 | Интеграционные тесты | запланировано |
@@ -98,7 +98,7 @@ pom.xml        родительский, только общие версии и
 shop/          интернет-магазин
   product/            модели магазина, ничего не знают о BAF
   repository/         доступ к базе
-  integration/baf/    config, filter, controller, service, dto, mapper
+  integration/baf/    config, filter, controller, service, dto, mapper, log
 fake-baf/      имитация BAF
 ```
 
@@ -141,6 +141,9 @@ java -jar fake-baf/target/fake-baf-0.0.1-SNAPSHOT.jar
 Таблицы создаст Flyway при первом запуске.
 
 ## Как проверить сейчас
+
+В Postman: **Import** файла `postman/baf-stand.postman_collection.json`, затем в переменных коллекции
+вписать в `apiKey` значение `BAF_API_KEY`.
 
 | Запрос `POST http://localhost:8080/api/baf/products` | Ответ |
 |---|---|

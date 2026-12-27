@@ -3,8 +3,10 @@ package com.example.shop.integration.baf.service;
 import com.example.shop.integration.baf.dto.BafProductDto;
 import com.example.shop.integration.baf.dto.ProductBatchResponse;
 import com.example.shop.integration.baf.dto.RejectedProduct;
+import com.example.shop.integration.baf.log.IntegrationLog;
 import com.example.shop.integration.baf.mapper.BafProductMapper;
 import com.example.shop.product.Product;
+import com.example.shop.repository.IntegrationLogRepository;
 import com.example.shop.repository.ProductRepository;
 import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Validator;
@@ -24,7 +26,10 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class BafProductService {
 
+    private static final String ENDPOINT = "/api/baf/products";
+
     private final ProductRepository productRepository;
+    private final IntegrationLogRepository logRepository;
     private final BafProductMapper mapper;
     private final Validator validator;
 
@@ -55,7 +60,16 @@ public class BafProductService {
                 rejected.add(new RejectedProduct(dto.externalId(), "rejected by database"));
             }
         }
+        writeLog(items.size(), accepted, rejected);
         return new ProductBatchResponse(items.size(), accepted, rejected);
+    }
+
+    // Пишет в журнал одну строку с итогом всей пачки
+    private void writeLog(int received, int accepted, List<RejectedProduct> rejected) {
+        String errorText = rejected.isEmpty() ? null : rejected.stream()
+                .map(r -> r.externalId() + ": " + r.reason())
+                .collect(Collectors.joining("\n"));
+        logRepository.save(new IntegrationLog(ENDPOINT, received, accepted, rejected.size(), errorText));
     }
 
     // Проверяет один товар по аннотациям в BafProductDto.
