@@ -6,6 +6,7 @@ import org.springframework.stereotype.Component;
 
 import java.time.temporal.ChronoUnit;
 
+// Переводит товар из формата BAF в нашу сущность
 @Component
 public class BafProductMapper {
 

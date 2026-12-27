@@ -21,6 +21,7 @@ public class BafApiKeyFilter extends OncePerRequestFilter {
 
     private final byte[] apiKey;
 
+    // Без ключа приложение не стартует, чтобы не работать без защиты
     public BafApiKeyFilter(String apiKey) {
         if (apiKey == null || apiKey.isBlank()) {
             throw new IllegalStateException("BAF_API_KEY is empty");
@@ -28,6 +29,7 @@ public class BafApiKeyFilter extends OncePerRequestFilter {
         this.apiKey = apiKey.getBytes(StandardCharsets.UTF_8);
     }
 
+    // Проверяет ключ до того, как запрос попадёт в контроллер
     @Override
     protected void doFilterInternal(HttpServletRequest request,
                                     HttpServletResponse response,
@@ -46,6 +48,7 @@ public class BafApiKeyFilter extends OncePerRequestFilter {
         filterChain.doFilter(request, response);
     }
 
+    // Отвечает 401 и пишет причину отказа в лог
     private void reject(HttpServletRequest request, HttpServletResponse response, String reason)
             throws IOException {
         log.warn("401 {} {}: {}", request.getMethod(), request.getRequestURI(), reason);

@@ -18,6 +18,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
 
+// Бизнес-логика приёма товаров: отклонить, создать, обновить или пропустить
 @Slf4j
 @Service
 @RequiredArgsConstructor
@@ -57,6 +58,8 @@ public class BafProductService {
         return new ProductBatchResponse(items.size(), accepted, rejected);
     }
 
+    // Проверяет один товар по аннотациям в BafProductDto.
+    // Пустая строка означает, что ошибок нет
     private String validate(BafProductDto dto) {
         return validator.validate(dto).stream()
                 .map(ConstraintViolation::getMessage)
@@ -64,7 +67,8 @@ public class BafProductService {
                 .collect(Collectors.joining("; "));
     }
 
-    // false: в магазине уже более свежие данные
+    // Создаёт или обновляет товар.
+    // false: в магазине уже более свежие данные, ничего не меняли
     private boolean saveIfNotOutdated(BafProductDto dto) {
         Product product = productRepository.findByExternalId(dto.externalId())
                 .orElseGet(Product::new);

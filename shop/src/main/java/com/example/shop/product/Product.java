@@ -17,6 +17,7 @@ import org.hibernate.type.SqlTypes;
 import java.math.BigDecimal;
 import java.time.Instant;
 
+// Товар магазина, таблица product. Заполняется только данными из BAF
 @Entity
 @Table(name = "product")
 @Getter

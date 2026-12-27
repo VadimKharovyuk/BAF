@@ -7,6 +7,7 @@ import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+// Подключает проверку ключа к адресам, которыми пользуется BAF
 @Configuration
 public class BafFilterConfig {
 
