@@ -14,10 +14,52 @@
     </div>
 </nav>
 
-<main class="container py-5">
-    <h1 class="mb-3">Ласкаво просимо!</h1>
-    <p class="lead">Фільтри, ремені, підшипники та гідравліка.</p>
-    <p class="text-secondary">Каталог товарів скоро з'явиться.</p>
+<main class="container py-4">
+    <!-- Обычная форма: по кнопке страница загружается заново с ?search=... -->
+    <form class="d-flex gap-2 mb-4" method="get" th:action="@{/}">
+        <input class="form-control" type="search" name="search" th:value="${search}"
+               placeholder="Пошук за назвою або артикулом...">
+        <button class="btn btn-success" type="submit">Знайти</button>
+    </form>
+
+    <p class="text-secondary" th:if="${products.items.isEmpty()}">Нічого не знайдено.</p>
+
+    <div class="table-responsive" th:unless="${products.items.isEmpty()}">
+        <table class="table table-hover align-middle">
+            <thead>
+            <tr>
+                <th>Артикул</th>
+                <th>Назва</th>
+                <th>Бренд</th>
+                <th class="text-end">Ціна</th>
+                <th class="text-end">Залишок</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="product : ${products.items}">
+                <td th:text="${product.sku}"></td>
+                <td th:text="${product.name}"></td>
+                <td th:text="${product.brand}"></td>
+                <td class="text-end text-nowrap"
+                    th:text="|${#numbers.formatDecimal(product.price, 1, 2, 'POINT')} ${product.currency}|"></td>
+                <td class="text-end">
+                    <span th:if="${product.stock > 0}" th:text="${product.stock}"></span>
+                    <span th:unless="${product.stock > 0}" class="text-danger">немає</span>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Переход по страницам; строка поиска сохраняется -->
+    <nav class="d-flex justify-content-between align-items-center" th:if="${products.totalPages > 1}">
+        <a class="btn btn-outline-success" th:classappend="${products.page == 0} ? 'disabled'"
+           th:href="@{/(search=${search}, page=${products.page - 1})}">Назад</a>
+        <span class="text-secondary"
+              th:text="|Сторінка ${products.page + 1} з ${products.totalPages}, товарів: ${products.totalItems}|"></span>
+        <a class="btn btn-outline-success" th:classappend="${products.page + 1 >= products.totalPages} ? 'disabled'"
+           th:href="@{/(search=${search}, page=${products.page + 1})}">Вперед</a>
+    </nav>
 </main>
 </body>
 </html>
