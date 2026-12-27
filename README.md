@@ -14,7 +14,8 @@
 | Таблица и сущность `product` в магазине | готово |
 | Проверка ключа `X-Api-Key` на `/api/baf/*` | готово |
 | DTO и маппер товаров от BAF | готово |
-| Приём товаров `POST /api/baf/products`, журнал обмена | в работе |
+| Приём товаров `POST /api/baf/products` | готово |
+| Журнал обмена `integration_log` | запланировано |
 | Каталог и заказы, резерв остатка | запланировано |
 | Отдача заказов в BAF и подтверждение (ack) | запланировано |
 | Интеграционные тесты | запланировано |
@@ -96,7 +97,8 @@ fake-baf (8081, БД baf)  ── REST ──►  shop (8080, БД shop_stand)
 pom.xml        родительский, только общие версии и список модулей
 shop/          интернет-магазин
   product/            модели магазина, ничего не знают о BAF
-  integration/baf/    config, filter, dto, mapper
+  repository/         доступ к базе
+  integration/baf/    config, filter, controller, service, dto, mapper
 fake-baf/      имитация BAF
 ```
 
@@ -144,4 +146,22 @@ java -jar fake-baf/target/fake-baf-0.0.1-SNAPSHOT.jar
 |---|---|
 | без заголовка `X-Api-Key` | 401 |
 | с неверным ключом | 401 |
-| с верным ключом | 404, пока не написан контроллер |
+| с верным ключом и телом ниже | 200, `accepted: 1` |
+
+```json
+{
+  "items": [
+    {
+      "externalId": "a1b2c3d4-0000-0000-0000-000000000001",
+      "sku": "RE504836",
+      "name": "Фільтр масляний",
+      "brand": "John Deere",
+      "price": 850.00,
+      "currency": "UAH",
+      "stock": 12,
+      "active": true,
+      "updatedAt": "2026-12-26T10:00:00Z"
+    }
+  ]
+}
+```

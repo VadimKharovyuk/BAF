@@ -4,6 +4,8 @@ import com.example.shop.integration.baf.dto.BafProductDto;
 import com.example.shop.product.Product;
 import org.springframework.stereotype.Component;
 
+import java.time.temporal.ChronoUnit;
+
 @Component
 public class BafProductMapper {
 
@@ -18,6 +20,6 @@ public class BafProductMapper {
         product.setCurrency(dto.currency());
         product.setStock(dto.stock());
         product.setActive(dto.active());
-        product.setSourceUpdatedAt(dto.updatedAt());
+        product.setSourceUpdatedAt(dto.updatedAt().truncatedTo(ChronoUnit.MICROS));
     }
 }
