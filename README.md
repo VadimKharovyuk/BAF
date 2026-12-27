@@ -36,7 +36,7 @@
 Базы друг друга приложения не читают.
 
 ```
-fake-baf (8081, БД baf)  ── REST ──►  shop (8080, БД shop_stand)
+fake-baf (8081, БД baf)  ── REST ──►  shop (8010, БД shop_stand)
 ```
 
 ### Товары: BAF → магазин
@@ -145,7 +145,7 @@ java -jar fake-baf/target/fake-baf-0.0.1-SNAPSHOT.jar
 В Postman: **Import** файла `postman/baf-stand.postman_collection.json`, затем в переменных коллекции
 вписать в `apiKey` значение `BAF_API_KEY`.
 
-| Запрос `POST http://localhost:8080/api/baf/products` | Ответ |
+| Запрос `POST http://localhost:8010/api/baf/products` | Ответ |
 |---|---|
 | без заголовка `X-Api-Key` | 401 |
 | с неверным ключом | 401 |

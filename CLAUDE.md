@@ -25,14 +25,15 @@
 Приложения не читают базы друг друга, всё передаётся только через API.
 
 ```
-fake-baf (8081, БД baf)  ── REST ──►  shop (8080, БД shop_stand)
+fake-baf (8081, БД baf)  ── REST ──►  shop (8010, БД shop_stand)
 ```
 
 Пока `fake-baf` не написан (шаги 1–5), роль BAF играет Postman.
 
 ## 3. Стек и структура
 
-- Java 21, Spring Boot 3.5, Maven, Spring Web, Spring Data JPA, Validation, Flyway, PostgreSQL, Lombok.
+- Java 21, Spring Boot 3.5, Maven, Spring Web, Spring Data JPA, Validation, Flyway, PostgreSQL, Lombok, Thymeleaf (только в `shop`).
+- В `shop` есть простые HTML-страницы на Thymeleaf, без JS-фреймворков. Дизайн и набор страниц согласуются отдельно.
 - `ddl-auto=validate`, схема только через Flyway.
 - PostgreSQL локальный (без Docker), порт **5432**. Две базы, `shop_stand` и `baf`, созданы вручную в pgAdmin. База `shop` на этом сервере занята другим проектом, её не трогать.
 - Везде ниже «база `shop`» означает `shop_stand`.
@@ -213,7 +214,7 @@ BAF/
 
 ## 10. Чего не делаем
 
-Оплату, доставку, личный кабинет, красивый фронтенд, сервисный портал, очереди сообщений, микросервисы.
+Оплату, доставку, личный кабинет, красивый фронтенд (простые страницы на Thymeleaf разрешены), сервисный портал, очереди сообщений, микросервисы.
 
 ## 11. Вопросы клиенту и программисту BAF (на будущее)
 
