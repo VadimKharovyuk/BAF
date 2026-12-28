@@ -46,10 +46,16 @@
                 <div th:text="${product.name}"></div>
             </div>
             <div class="product-price text-md-end">
-                <div class="fs-5 fw-semibold text-nowrap"
+                <!-- у гостя сервер не присылает ни цену, ни количество -->
+                <div class="fs-5 fw-semibold text-nowrap" th:if="${product.price != null}"
                      th:text="|${#numbers.formatDecimal(product.price, 1, 2, 'POINT')} ${product.currency}|"></div>
-                <div class="small text-success" th:if="${product.stock > 0}" th:text="|В наявності: ${product.stock}|"></div>
-                <div class="small text-danger" th:unless="${product.stock > 0}">Немає в наявності</div>
+                <div class="small" th:if="${product.price == null}">
+                    <a th:if="${currentUser == null}" th:href="@{/login}">Увійдіть, щоб побачити ціну</a>
+                    <a th:if="${currentUser != null}" th:href="@{/account}">Ціна недоступна</a>
+                </div>
+                <div class="small text-success" th:if="${product.inStock}"
+                     th:text="${product.stock != null} ? |В наявності: ${product.stock}| : 'В наявності'"></div>
+                <div class="small text-danger" th:unless="${product.inStock}">Немає в наявності</div>
             </div>
         </div>
     </div>

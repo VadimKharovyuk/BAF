@@ -1,5 +1,6 @@
 package com.example.shop.repository;
 
+import com.example.shop.company.CompanyStatus;
 import com.example.shop.dto.AccountView;
 import com.example.shop.user.AppUser;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -13,6 +14,9 @@ public interface AppUserRepository extends JpaRepository<AppUser, Long> {
 
     // занят ли email
     boolean existsByEmail(String email);
+
+    // в таком ли статусе предприятие пользователя
+    boolean existsByIdAndCompanyStatus(Long id, CompanyStatus status);
 
     // пользователь для входа
     Optional<AppUser> findByEmail(String email);
