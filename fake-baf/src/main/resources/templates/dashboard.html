@@ -44,16 +44,18 @@
                 <div class="small text-secondary"
                      th:text="|${company.contactName}, ${company.phone}, ${company.email}|"></div>
             </div>
-            <!-- кнопки зависят от текущего статуса -->
-            <form class="d-flex gap-2 align-self-lg-center" method="post"
-                  th:action="@{/companies/{id}/status(id=${company.externalId})}">
-                <button class="btn btn-success" name="status" value="APPROVED"
-                        th:if="${company.status.name() != 'APPROVED'}">Схвалити</button>
-                <button class="btn btn-outline-danger" name="status" value="REJECTED"
-                        th:if="${company.status.name() == 'PENDING'}">Відхилити</button>
-                <button class="btn btn-outline-secondary" name="status" value="BLOCKED"
-                        th:if="${company.status.name() == 'APPROVED'}">Заблокувати</button>
-            </form>
+            <!-- одобрить можно только вместе с договором -->
+            <div class="d-flex gap-2 align-self-lg-center">
+                <a class="btn" th:classappend="${company.status.name() == 'APPROVED'} ? 'btn-outline-primary' : 'btn-success'"
+                   th:href="@{/companies/{id}/contract(id=${company.externalId})}"
+                   th:text="${company.status.name() == 'APPROVED'} ? 'Договір' : 'Договір і схвалення'"></a>
+                <form method="post" th:action="@{/companies/{id}/status(id=${company.externalId})}">
+                    <button class="btn btn-outline-danger" name="status" value="REJECTED"
+                            th:if="${company.status.name() == 'PENDING'}">Відхилити</button>
+                    <button class="btn btn-outline-secondary" name="status" value="BLOCKED"
+                            th:if="${company.status.name() == 'APPROVED'}">Заблокувати</button>
+                </form>
+            </div>
         </div>
     </div>
 </main>

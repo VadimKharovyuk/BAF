@@ -1,6 +1,7 @@
 package com.example.shop.integration.baf.dto;
 
 import com.example.shop.company.CompanyStatus;
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
@@ -10,7 +11,9 @@ import jakarta.validation.constraints.Size;
 public record CompanyDecisionRequest(
         @NotBlank String edrpou,
         @NotBlank @Size(max = 36) String externalId,
-        @NotNull CompanyStatus status
+        @NotNull CompanyStatus status,
+        // договор необязателен: без него прежний остаётся как был
+        @Valid ContractDto contract
 ) {
 
     // вернуть заявку в "не проверено" нельзя

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<!-- Шаблон PDF. Нужен правильный XML: все теги закрыты -->
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <style>
+        @page { size: A4; margin: 20mm; }
+        body { font-family: DejaVu; font-size: 10.5pt; line-height: 1.5; }
+        h1 { font-size: 15pt; text-align: center; margin: 0 0 4pt; }
+        h2 { font-size: 11pt; margin: 14pt 0 4pt; }
+        .note { color: #777; font-size: 9pt; margin-top: 30pt; }
+    </style>
+</head>
+<body>
+<h1 th:text="|Договір співпраці № ${contract.number}|">Договір</h1>
+<p th:text="|від ${#temporals.format(contract.validFrom, 'dd.MM.yyyy')}|"></p>
+
+<h2>1. Сторони</h2>
+<p>Постачальник: інтернет-магазин запчастин для агротехніки.</p>
+<p th:text="|Покупець: ${company.name}, ЄДРПОУ/РНОКПП ${company.edrpou}, ${company.legalAddress}, IBAN ${company.iban}.|"></p>
+<p th:text="${company.vatPayer} ? |Покупець є платником ПДВ, ІПН ${company.ipn}.| : 'Покупець не є платником ПДВ.'"></p>
+<p th:text="|Контактна особа покупця: ${company.contactName}, ${company.phone}, ${company.email}.|"></p>
+
+<h2>2. Предмет договору</h2>
+<p>Постачальник відпускає, а покупець приймає та оплачує запчастини для сільськогосподарської техніки.</p>
+
+<h2>3. Умови оплати</h2>
+<p th:text="${contract.paymentType.name() == 'DEFERRED'} ? |Відтермінування платежу на ${contract.deferralDays} календарних днів.| : 'Передплата 100%.'"></p>
+<p th:text="|Ліміт відпуску товару в борг: ${#numbers.formatDecimal(contract.creditLimit, 1, 2, 'POINT')} грн.|"></p>
+
+<h2>4. Строк дії</h2>
+<p th:text="|З ${#temporals.format(contract.validFrom, 'dd.MM.yyyy')} по ${#temporals.format(contract.validUntil, 'dd.MM.yyyy')}.|"></p>
+
+<h2>5. Відповідальний менеджер</h2>
+<p th:text="|${contract.managerName}, ${contract.managerPhone}, ${contract.managerEmail}.|"></p>
+
+<p class="note">Навчальний зразок тестового стенда. Не є юридичним документом.</p>
+</body>
+</html>

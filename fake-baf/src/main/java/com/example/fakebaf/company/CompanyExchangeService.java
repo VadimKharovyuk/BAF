@@ -18,6 +18,7 @@ public class CompanyExchangeService {
 
     private final BafCompanyRepository repository;
     private final ShopClient shopClient;
+    private final BafContractRepository contractRepository;
 
     // Полный цикл: забрать новые, подтвердить, дослать решения
     @Scheduled(fixedDelayString = "${shop.poll-interval}")
@@ -81,11 +82,19 @@ public class CompanyExchangeService {
         }
     }
 
+    // договор отправляется вместе с одобрением; при отказе и блокировке не нужен
+    private ContractDto contractOf(BafCompany company) {
+        if (company.getStatus() != BafCompanyStatus.APPROVED) {
+            return null;
+        }
+        return contractRepository.findById(company.getExternalId()).map(ContractDto::from).orElse(null);
+    }
+
     private void sendDecisions() {
         for (BafCompany company : repository.findByStatusNotAndDecisionSentFalse(BafCompanyStatus.PENDING)) {
             try {
                 shopClient.sendDecision(new CompanyDecisionDto(
-                        company.getEdrpou(), company.getExternalId(), company.getStatus()));
+                        company.getEdrpou(), company.getExternalId(), company.getStatus(), contractOf(company)));
                 company.setDecisionSent(true);
                 repository.save(company);
             } catch (RestClientException e) {

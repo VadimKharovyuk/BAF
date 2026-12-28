@@ -24,7 +24,7 @@ public class SecurityConfig {
     public SecurityFilterChain siteFilterChain(HttpSecurity http) throws Exception {
         return http
                 .authorizeHttpRequests(requests -> requests
-                        .requestMatchers("/account").authenticated() // гостя отправит на /login
+                        .requestMatchers("/account", "/account/**").authenticated() // гостя отправит на /login
                         .anyRequest().permitAll())
                 .formLogin(form -> form
                         .loginPage("/login")

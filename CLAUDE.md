@@ -182,7 +182,7 @@ BAF/
 Для BAF, с `X-Api-Key`:
 - `GET /api/baf/companies/new?limit=50` — заявки `PENDING`, которые BAF ещё не получил; запрос ничего не меняет;
 - `POST /api/baf/companies/{edrpou}/ack` — BAF сохранил заявку (`company.baf_received_at`), статус остаётся `PENDING`;
-- `POST /api/baf/companies` — `{"edrpou", "externalId", "status"}`; договор, скидки, менеджер и файл добавятся на этапах Р3–Р4;
+- `POST /api/baf/companies` — `{"edrpou", "externalId", "status", "contract"}`; в `contract`: `number`, `validFrom`, `validUntil`, `paymentType` (`PREPAYMENT`, `DEFERRED`), `deferralDays`, `creditLimit`, `manager {name, email, phone, photo, photoType}`, `file` (PDF в base64). `contract` необязателен: без него прежний договор не меняется. Скидки добавятся на этапе Р4;
 - `POST /api/baf/balances` — текущий долг по предприятиям.
 
 Заказы в `orders/new` содержат ID предприятия из BAF.
@@ -222,6 +222,8 @@ BAF/
 1. Забирает новые заявки. Предприятие с известным ЄДРПОУ второй раз не создаётся.
 2. Для всех с `acknowledged = false` шлёт ack.
 3. Отправляет решения, которые магазин ещё не принял (`decision_sent = false`).
+
+Договор заполняется на дашборде, `fake-baf` формирует PDF (Thymeleaf → openhtmltopdf, шрифт DejaVu) и отправляет вместе с одобрением.
 
 Решения принимаются на дашборде `http://localhost:8081/` (Thymeleaf): одобрить, отклонить, заблокировать. Входа по паролю нет, поэтому `fake-baf` слушает только `127.0.0.1` и на сервер не выкладывается.
 

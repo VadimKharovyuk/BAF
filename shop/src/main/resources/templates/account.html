@@ -28,6 +28,33 @@
             <div class="alert alert-danger" th:case="'BLOCKED'">Доступ заблоковано. Зверніться до менеджера.</div>
         </div>
 
+        <!-- Договор и менеджер приходят из BAF -->
+        <div class="border rounded-3 p-3 mb-4" th:if="${contract != null}">
+            <h2 class="h6 text-secondary">Договір</h2>
+            <div class="alert alert-danger py-2" th:if="${contract.expired()}">Строк дії договору закінчився.</div>
+            <dl class="row mb-2">
+                <dt class="col-sm-4">Номер</dt>
+                <dd class="col-sm-8" th:text="${contract.number}"></dd>
+                <dt class="col-sm-4">Діє</dt>
+                <dd class="col-sm-8" th:text="|${#temporals.format(contract.validFrom, 'dd.MM.yyyy')} – ${#temporals.format(contract.validUntil, 'dd.MM.yyyy')}|"></dd>
+                <dt class="col-sm-4">Оплата</dt>
+                <dd class="col-sm-8" th:text="${contract.paymentType.name() == 'DEFERRED'} ? |Відтермінування ${contract.deferralDays} дн.| : 'Передплата'"></dd>
+                <dt class="col-sm-4">Ліміт боргу</dt>
+                <dd class="col-sm-8" th:text="|${#numbers.formatDecimal(contract.creditLimit, 1, 2, 'POINT')} UAH|"></dd>
+            </dl>
+            <a class="btn btn-warning btn-sm mb-3" th:href="@{/account/contract.pdf}">Завантажити договір (PDF)</a>
+
+            <h2 class="h6 text-secondary">Ваш менеджер</h2>
+            <div class="d-flex align-items-center gap-3">
+                <img class="manager-photo" th:if="${contract.hasManagerPhoto()}" th:src="@{/account/manager-photo}" alt="Фото менеджера">
+                <div>
+                    <div class="fw-semibold" th:text="${contract.managerName}"></div>
+                    <div th:text="${contract.managerPhone}"></div>
+                    <a th:href="|mailto:${contract.managerEmail}|" th:text="${contract.managerEmail}"></a>
+                </div>
+            </div>
+        </div>
+
         <h2 class="h6 text-secondary">Підприємство</h2>
         <dl class="row">
             <dt class="col-sm-4">Назва</dt>

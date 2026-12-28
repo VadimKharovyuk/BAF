@@ -24,3 +24,4 @@ main { flex: 1; }
 
 .shop-form { max-width: 46rem; }
 .shop-login { max-width: 24rem; }
+.manager-photo { width: 72px; height: 72px; object-fit: cover; border-radius: 50%; }
