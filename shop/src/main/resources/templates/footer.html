@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Подвал, общий для всех страниц -->
+<footer th:fragment="footer" class="shop-footer py-4 mt-4">
+    <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
+        <div>
+            <div class="fw-semibold">Запчастини для агротехніки</div>
+            <div class="small opacity-75">Фільтри, ремені, підшипники та гідравліка</div>
+        </div>
+        <div class="small">
+            <a th:href="@{/}">Каталог</a>
+            <div class="opacity-75">Навчальний проєкт: ціни та залишки вигадані</div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

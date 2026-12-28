@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Особистий кабінет</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/shop.css}" rel="stylesheet">
+</head>
+<body>
+
+<header class="shop-header py-3">
+    <div class="container d-flex justify-content-between align-items-center gap-3">
+        <a class="fs-5 fw-semibold" th:href="@{/}">Запчастини для агротехніки</a>
+        <div th:replace="~{user-menu :: menu}"></div>
+    </div>
+</header>
+
+<main class="container py-4">
+    <div class="shop-form mx-auto bg-white rounded-3 p-4">
+        <h1 class="h4 mb-3">Особистий кабінет</h1>
+
+        <!-- Статус заявки: его меняет BAF -->
+        <div th:switch="${account.status.name()}">
+            <div class="alert alert-warning" th:case="'PENDING'">Заявка на перевірці. Ціни та замовлення відкриються після перевірки.</div>
+            <div class="alert alert-success" th:case="'APPROVED'">Підприємство перевірене.</div>
+            <div class="alert alert-danger" th:case="'REJECTED'">Заявку відхилено. Зверніться до менеджера.</div>
+            <div class="alert alert-danger" th:case="'BLOCKED'">Доступ заблоковано. Зверніться до менеджера.</div>
+        </div>
+
+        <h2 class="h6 text-secondary">Підприємство</h2>
+        <dl class="row">
+            <dt class="col-sm-4">Назва</dt>
+            <dd class="col-sm-8" th:text="${account.companyName}"></dd>
+            <dt class="col-sm-4">ЄДРПОУ / РНОКПП</dt>
+            <dd class="col-sm-8" th:text="${account.edrpou}"></dd>
+            <dt class="col-sm-4">Юридична адреса</dt>
+            <dd class="col-sm-8" th:text="${account.legalAddress}"></dd>
+            <dt class="col-sm-4">IBAN</dt>
+            <dd class="col-sm-8" th:text="${account.iban}"></dd>
+            <dt class="col-sm-4">ПДВ</dt>
+            <dd class="col-sm-8" th:text="${account.vatPayer} ? |Платник, ІПН ${account.ipn}| : 'Не платник'"></dd>
+        </dl>
+
+        <h2 class="h6 text-secondary">Контактна особа</h2>
+        <dl class="row mb-0">
+            <dt class="col-sm-4">ПІБ</dt>
+            <dd class="col-sm-8" th:text="${account.fullName}"></dd>
+            <dt class="col-sm-4">Телефон</dt>
+            <dd class="col-sm-8" th:text="${account.phone}"></dd>
+            <dt class="col-sm-4">Email</dt>
+            <dd class="col-sm-8" th:text="${account.email}"></dd>
+        </dl>
+    </div>
+</main>
+
+<footer th:replace="~{footer :: footer}"></footer>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Реєстрація підприємства</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link th:href="@{/css/shop.css}" rel="stylesheet">
+</head>
+<body>
+
+<header class="shop-header py-3">
+    <div class="container d-flex justify-content-between align-items-center gap-3">
+        <a class="fs-5 fw-semibold" th:href="@{/}">Запчастини для агротехніки</a>
+        <div th:replace="~{user-menu :: menu}"></div>
+    </div>
+</header>
+
+<main class="container py-4">
+    <div class="shop-form mx-auto bg-white rounded-3 p-4">
+        <!-- Показывается после успешной отправки -->
+        <div th:if="${param.success}">
+            <h1 class="h4">Заявку прийнято</h1>
+            <p>Ми перевіримо дані підприємства та відкриємо доступ.</p>
+            <a class="btn btn-warning" th:href="@{/login}">Увійти</a>
+            <a class="btn btn-outline-secondary" th:href="@{/}">← До каталогу</a>
+        </div>
+
+        <!-- th:action сам добавляет в форму скрытое поле с CSRF-токеном -->
+        <form th:unless="${param.success}" th:action="@{/register}" th:object="${form}" method="post" novalidate>
+            <h1 class="h4 mb-3">Реєстрація підприємства</h1>
+            <div class="alert alert-danger" th:if="${#fields.hasGlobalErrors()}" th:errors="*{global}"></div>
+
+            <h2 class="h6 text-secondary">Реквізити</h2>
+            <div class="row g-3 mb-4">
+                <div class="col-12">
+                    <label class="form-label" for="name">Назва підприємства</label>
+                    <input class="form-control" type="text" th:field="*{name}"
+                           th:classappend="${#fields.hasErrors('name')} ? 'is-invalid'">
+                    <div class="invalid-feedback d-block" th:errors="*{name}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="edrpou">ЄДРПОУ або РНОКПП</label>
+                    <input class="form-control" type="text" th:field="*{edrpou}" inputmode="numeric"
+                           th:classappend="${#fields.hasErrors('edrpou')} ? 'is-invalid'">
+                    <div class="invalid-feedback d-block" th:errors="*{edrpou}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="iban">IBAN</label>
+                    <input class="form-control" type="text" th:field="*{iban}" placeholder="UA..."
+                           th:classappend="${#fields.hasErrors('iban')} ? 'is-invalid'">
+                    <div class="invalid-feedback d-block" th:errors="*{iban}"></div>
+                </div>
+                <div class="col-12">
+                    <label class="form-label" for="legalAddress">Юридична адреса</label>
+                    <input class="form-control" type="text" th:field="*{legalAddress}"
+                           th:classappend="${#fields.hasErrors('legalAddress')} ? 'is-invalid'">
+                    <div class="invalid-feedback d-block" th:errors="*{legalAddress}"></div>
+                </div>
+                <div class="col-md-6 d-flex align-items-end">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" th:field="*{vatPayer}">
+                        <label class="form-check-label" for="vatPayer1">Платник ПДВ</label>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="ipn">ІПН (для платників ПДВ)</label>
+                    <input class="form-control" type="text" th:field="*{ipn}" inputmode="numeric"
+                           th:classappend="${#fields.hasErrors('ipn') or #fields.hasErrors('ipnCorrect')} ? 'is-invalid'">
+                    <div class="invalid-feedback d-block" th:errors="*{ipn}"></div>
+                    <div class="invalid-feedback d-block" th:errors="*{ipnCorrect}"></div>
+                </div>
+            </div>
+
+            <h2 class="h6 text-secondary">Контактна особа та вхід</h2>
+            <div class="row g-3 mb-4">
+                <div class="col-12">
+                    <label class="form-label" for="fullName">ПІБ</label>
+                    <input class="form-control" type="text" th:field="*{fullName}"
+                           th:classappend="${#fields.hasErrors('fullName')} ? 'is-invalid'">
+                    <div class="invalid-feedback d-block" th:errors="*{fullName}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="phone">Телефон</label>
+                    <input class="form-control" type="tel" th:field="*{phone}" placeholder="+380..."
+                           th:classappend="${#fields.hasErrors('phone')} ? 'is-invalid'">
+                    <div class="invalid-feedback d-block" th:errors="*{phone}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="email">Email</label>
+                    <input class="form-control" type="email" th:field="*{email}"
+                           th:classappend="${#fields.hasErrors('email')} ? 'is-invalid'">
+                    <div class="invalid-feedback d-block" th:errors="*{email}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="password">Пароль</label>
+                    <input class="form-control" type="password" th:field="*{password}"
+                           th:classappend="${#fields.hasErrors('password') or #fields.hasErrors('passwordNotTooLong')} ? 'is-invalid'">
+                    <div class="invalid-feedback d-block" th:errors="*{password}"></div>
+                    <div class="invalid-feedback d-block" th:errors="*{passwordNotTooLong}"></div>
+                </div>
+                <div class="col-md-6">
+                    <label class="form-label" for="passwordRepeat">Пароль ще раз</label>
+                    <input class="form-control" type="password" th:field="*{passwordRepeat}"
+                           th:classappend="${#fields.hasErrors('passwordRepeat') or #fields.hasErrors('passwordRepeated')} ? 'is-invalid'">
+                    <div class="invalid-feedback d-block" th:errors="*{passwordRepeat}"></div>
+                    <div class="invalid-feedback d-block" th:errors="*{passwordRepeated}"></div>
+                </div>
+            </div>
+
+            <button class="btn btn-warning px-4" type="submit">Зареєструватися</button>
+        </form>
+    </div>
+</main>
+
+<footer th:replace="~{footer :: footer}"></footer>
+</body>
+</html>

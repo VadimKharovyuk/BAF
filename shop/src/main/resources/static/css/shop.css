@@ -21,3 +21,6 @@ main { flex: 1; }
 
 .shop-footer { background: var(--shop-color-dark); color: #fff; }
 .shop-footer a { color: #fff; }
+
+.shop-form { max-width: 46rem; }
+.shop-login { max-width: 24rem; }

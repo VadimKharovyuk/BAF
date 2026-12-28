@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="uk" xmlns:th="http://www.thymeleaf.org">
+<body>
+<!-- Правая часть шапки: гостю вход и регистрация, вошедшему имя и выход -->
+<div th:fragment="menu" class="d-flex align-items-center gap-3 text-nowrap">
+    <th:block th:if="${currentUser == null}">
+        <a th:href="@{/login}">Увійти</a>
+        <a th:href="@{/register}">Реєстрація</a>
+    </th:block>
+    <th:block th:if="${currentUser != null}">
+        <a th:href="@{/account}" th:text="${currentUser.fullName}"></a>
+        <!-- выход только POST-запросом: чужая ссылка не сможет разлогинить -->
+        <form th:action="@{/logout}" method="post" class="m-0">
+            <button class="btn btn-outline-light btn-sm" type="submit">Вийти</button>
+        </form>
+    </th:block>
+</div>
+</body>
+</html>

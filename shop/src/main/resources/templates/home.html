@@ -20,6 +20,7 @@
                    placeholder="Пошук за назвою, артикулом або брендом..." aria-label="Пошук">
             <button class="btn btn-warning px-4" type="submit">Знайти</button>
         </form>
+        <div th:replace="~{user-menu :: menu}"></div>
     </div>
 </header>
 
@@ -74,17 +75,6 @@
     </nav>
 </main>
 
-<footer class="shop-footer py-4 mt-4">
-    <div class="container d-flex flex-column flex-md-row justify-content-between gap-3">
-        <div>
-            <div class="fw-semibold">Запчастини для агротехніки</div>
-            <div class="small opacity-75">Фільтри, ремені, підшипники та гідравліка</div>
-        </div>
-        <div class="small">
-            <a th:href="@{/}">Каталог</a>
-            <div class="opacity-75">Навчальний проєкт: ціни та залишки вигадані</div>
-        </div>
-    </div>
-</footer>
+<footer th:replace="~{footer :: footer}"></footer>
 </body>
 </html>
