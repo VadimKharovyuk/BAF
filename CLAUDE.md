@@ -62,7 +62,7 @@ fake-baf (8081, БД baf)  ── REST ──►  shop (8010, БД shop_stand)
 
 ## 3. Стек и структура
 
-- Java 21, Spring Boot 3.5, Maven, Spring Web, Spring Data JPA, Validation, Flyway, PostgreSQL, Lombok, Thymeleaf (только в `shop`).
+- Java 21, Spring Boot 3.5, Maven, Spring Web, Spring Data JPA, Validation, Flyway, PostgreSQL, Lombok, Thymeleaf.
 - В `shop` есть простые HTML-страницы на Thymeleaf, без JS-фреймворков. Дизайн и набор страниц согласуются отдельно.
 - `ddl-auto=validate`, схема только через Flyway.
 - PostgreSQL локальный (без Docker), порт **5432**. Две базы, `shop_stand` и `baf`, созданы вручную в pgAdmin. База `shop` на этом сервере занята другим проектом, её не трогать.
@@ -123,6 +123,8 @@ BAF/
 
 **baf_order_item**: id, order_id, external_id, sku, quantity, price.
 
+**baf_company** (заявки и контрагенты): external_id (PK, назначает BAF), edrpou (unique), реквизиты, контактное лицо, status, acknowledged, decision_sent.
+
 ## 6. API магазина
 
 ### Для BAF (заголовок `X-Api-Key`, значение из `BAF_API_KEY`)
@@ -178,8 +180,9 @@ BAF/
 ### Регистрация и договоры (названия запросов предварительные)
 
 Для BAF, с `X-Api-Key`:
-- `GET /api/baf/companies/new` — новые заявки; запрос ничего не меняет, подтверждение как у заказов (ack);
-- `POST /api/baf/companies` — результат проверки, договор, скидки, менеджер, файл договора;
+- `GET /api/baf/companies/new?limit=50` — заявки `PENDING`, которые BAF ещё не получил; запрос ничего не меняет;
+- `POST /api/baf/companies/{edrpou}/ack` — BAF сохранил заявку (`company.baf_received_at`), статус остаётся `PENDING`;
+- `POST /api/baf/companies` — `{"edrpou", "externalId", "status"}`; договор, скидки, менеджер и файл добавятся на этапах Р3–Р4;
 - `POST /api/baf/balances` — текущий долг по предприятиям.
 
 Заказы в `orders/new` содержат ID предприятия из BAF.
@@ -214,6 +217,13 @@ BAF/
 3. После успешного ack в одной транзакции уменьшает свой остаток (не ниже нуля) и ставит `acknowledged = true`. Так остаток списывается ровно один раз.
 
 Если магазин недоступен, пишет в лог и пробует в следующий раз.
+
+**Заявки, раз в 60 с** (сделано раньше остального, по решению владельца)
+1. Забирает новые заявки. Предприятие с известным ЄДРПОУ второй раз не создаётся.
+2. Для всех с `acknowledged = false` шлёт ack.
+3. Отправляет решения, которые магазин ещё не принял (`decision_sent = false`).
+
+Решения принимаются на дашборде `http://localhost:8081/` (Thymeleaf): одобрить, отклонить, заблокировать. Входа по паролю нет, поэтому `fake-baf` слушает только `127.0.0.1` и на сервер не выкладывается.
 
 ## 8. Тестовые данные
 

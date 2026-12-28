@@ -54,6 +54,10 @@ public class Company {
     @Column(nullable = false, length = 20)
     private CompanyStatus status = CompanyStatus.PENDING;
 
+    // когда BAF подтвердил получение заявки
+    @Column(name = "baf_received_at")
+    private Instant bafReceivedAt;
+
     @CreationTimestamp
     @Setter(AccessLevel.NONE)
     @Column(name = "created_at", nullable = false, updatable = false)
