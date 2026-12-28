@@ -8,7 +8,13 @@
 </head>
 <body class="bg-light">
 <nav class="navbar navbar-dark bg-dark">
-    <div class="container"><a class="navbar-brand" th:href="@{/}">BAF (імітація) — бухгалтерія</a></div>
+    <div class="container">
+        <span class="navbar-brand">BAF (імітація) — бухгалтерія</span>
+        <div class="navbar-nav flex-row gap-3 me-auto">
+            <a class="nav-link" th:href="@{/}">Заявки</a>
+            <a class="nav-link" th:href="@{/products}">Товари</a>
+        </div>
+    </div>
 </nav>
 
 <main class="container py-4" style="max-width: 48rem">

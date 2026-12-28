@@ -44,6 +44,15 @@ public class ShopClient {
                 .toBodilessEntity();
     }
 
+    // пачка товаров, не больше 500
+    public ProductBatchResultDto sendProducts(ProductBatchDto batch) {
+        return restClient.post()
+                .uri("/api/baf/products")
+                .body(batch)
+                .retrieve()
+                .body(ProductBatchResultDto.class);
+    }
+
     public void sendDecision(CompanyDecisionDto decision) {
         restClient.post()
                 .uri("/api/baf/companies")
