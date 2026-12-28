@@ -1,4 +1,4 @@
-package com.example.fakebaf.company;
+package com.example.fakebaf.contract;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;

@@ -1,5 +1,7 @@
-package com.example.fakebaf.company;
+package com.example.fakebaf.exchange;
 
+import com.example.fakebaf.contract.BafContract;
+import com.example.fakebaf.contract.PaymentType;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 

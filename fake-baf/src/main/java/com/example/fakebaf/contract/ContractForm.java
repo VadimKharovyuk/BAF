@@ -1,4 +1,4 @@
-package com.example.fakebaf.company;
+package com.example.fakebaf.contract;
 
 import jakarta.validation.constraints.AssertTrue;
 import jakarta.validation.constraints.DecimalMin;

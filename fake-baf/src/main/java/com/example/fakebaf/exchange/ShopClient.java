@@ -1,4 +1,4 @@
-package com.example.fakebaf.company;
+package com.example.fakebaf.exchange;
 
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;

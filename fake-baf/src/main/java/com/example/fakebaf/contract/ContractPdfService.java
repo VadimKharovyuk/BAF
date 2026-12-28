@@ -1,5 +1,6 @@
-package com.example.fakebaf.company;
+package com.example.fakebaf.contract;
 
+import com.example.fakebaf.company.BafCompany;
 import com.openhtmltopdf.outputdevice.helper.BaseRendererBuilder.FontStyle;
 import com.openhtmltopdf.pdfboxout.PdfRendererBuilder;
 import lombok.RequiredArgsConstructor;

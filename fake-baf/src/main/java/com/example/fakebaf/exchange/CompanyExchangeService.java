@@ -1,5 +1,9 @@
-package com.example.fakebaf.company;
+package com.example.fakebaf.exchange;
 
+import com.example.fakebaf.company.BafCompany;
+import com.example.fakebaf.company.BafCompanyRepository;
+import com.example.fakebaf.company.BafCompanyStatus;
+import com.example.fakebaf.contract.BafContractRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.scheduling.annotation.Scheduled;

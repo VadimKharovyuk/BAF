@@ -1,4 +1,4 @@
-package com.example.fakebaf.company;
+package com.example.fakebaf.exchange;
 
 import java.time.Instant;
 
